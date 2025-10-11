@@ -15,31 +15,35 @@ import { Shield, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Index = () => {
-  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [results, setResults] = useState<AnalysisResult[]>([]);
 
-  const handleAnalyze = (transaction: TransactionWithProfile) => {
-    const hardRules = evaluateHardRules(transaction);
-    const softRules = evaluateSoftRules(transaction);
-    const { score, decision } = calculateRiskScore(hardRules, softRules);
-    const features = calculateFeatureImportance(transaction);
+  const handleAnalyze = (transactions: TransactionWithProfile | TransactionWithProfile[]) => {
+    const txArray = Array.isArray(transactions) ? transactions : [transactions];
+    
+    const analyses: AnalysisResult[] = txArray.map(transaction => {
+      const hardRules = evaluateHardRules(transaction);
+      const softRules = evaluateSoftRules(transaction);
+      const { score, decision } = calculateRiskScore(hardRules, softRules);
+      const features = calculateFeatureImportance(transaction);
 
-    const analysis: AnalysisResult = {
-      transaction,
-      risk_score: score,
-      decision,
-      rules_triggered: [...hardRules, ...softRules],
-      features,
-      timestamp: new Date().toISOString(),
-    };
+      return {
+        transaction,
+        risk_score: score,
+        decision,
+        rules_triggered: [...hardRules, ...softRules],
+        features,
+        timestamp: new Date().toISOString(),
+      };
+    });
 
-    setResult(analysis);
+    setResults(analyses);
   };
 
   const handleExport = () => {
-    if (!result) return;
-    const dataStr = JSON.stringify(result, null, 2);
+    if (results.length === 0) return;
+    const dataStr = JSON.stringify(results, null, 2);
     const dataUri = "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
-    const exportFileDefaultName = `fraud-analysis-${result.transaction.client_id}-${Date.now()}.json`;
+    const exportFileDefaultName = `fraud-analysis-batch-${Date.now()}.json`;
 
     const linkElement = document.createElement("a");
     linkElement.setAttribute("href", dataUri);
@@ -63,10 +67,10 @@ const Index = () => {
                 </p>
               </div>
             </div>
-            {result && (
+            {results.length > 0 && (
               <Button onClick={handleExport} variant="outline">
                 <Download className="w-4 h-4 mr-2" />
-                Eksportuj wynik
+                Eksportuj wyniki ({results.length})
               </Button>
             )}
           </div>
@@ -78,20 +82,27 @@ const Index = () => {
           {/* Left column - Input */}
           <div className="space-y-6">
             <TransactionUpload onAnalyze={handleAnalyze} />
-            
-            {result && (
-              <TransactionDetails transaction={result.transaction} />
-            )}
           </div>
 
           {/* Right column - Results */}
           <div className="space-y-6">
-            {result ? (
-              <>
-                <RiskGauge score={result.risk_score} decision={result.decision} />
-                <AlertsList rules={result.rules_triggered} />
-                <FeatureImportance features={result.features} />
-              </>
+            {results.length > 0 ? (
+              results.map((result, idx) => (
+                <div key={idx} className="space-y-6">
+                  {results.length > 1 && (
+                    <div className="text-sm font-semibold text-muted-foreground px-2">
+                      Transakcja {idx + 1} / {results.length}
+                    </div>
+                  )}
+                  <TransactionDetails transaction={result.transaction} />
+                  <RiskGauge score={result.risk_score} decision={result.decision} />
+                  <AlertsList rules={result.rules_triggered} />
+                  <FeatureImportance features={result.features} />
+                  {idx < results.length - 1 && (
+                    <div className="border-t pt-6" />
+                  )}
+                </div>
+              ))
             ) : (
               <div className="h-full flex items-center justify-center">
                 <div className="text-center space-y-4 p-8">

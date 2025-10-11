@@ -10,7 +10,7 @@ import { validateTransactionInput, minimalValidExample } from "@/lib/validation"
 import { useToast } from "@/hooks/use-toast";
 
 interface TransactionUploadProps {
-  onAnalyze: (transaction: TransactionWithProfile) => void;
+  onAnalyze: (transactions: TransactionWithProfile | TransactionWithProfile[]) => void;
 }
 
 export const TransactionUpload = ({ onAnalyze }: TransactionUploadProps) => {
@@ -56,12 +56,11 @@ export const TransactionUpload = ({ onAnalyze }: TransactionUploadProps) => {
     }
 
     if (result.isArray) {
-      // Dla tablicy analizuj pierwszy element
-      const firstTransaction = result.data[0];
-      onAnalyze(firstTransaction as TransactionWithProfile);
+      // Dla tablicy analizuj wszystkie elementy
+      onAnalyze(result.data as TransactionWithProfile[]);
       toast({
         title: "Analiza rozpoczęta",
-        description: `Przetwarzanie pierwszej transakcji z ${result.data.length} elementów tablicy...`,
+        description: `Przetwarzanie ${result.data.length} transakcji...`,
       });
     } else {
       onAnalyze(result.data as TransactionWithProfile);
@@ -134,9 +133,9 @@ export const TransactionUpload = ({ onAnalyze }: TransactionUploadProps) => {
 
         {isArray && jsonInput.trim() && (
           <Alert>
-            <AlertTriangle className="h-4 w-4" />
+            <CheckCircle2 className="h-4 w-4" />
             <AlertDescription>
-              Wklejono tablicę – przetworzymy każdy element. Analiza obejmie pierwszy element z tablicy.
+              Wklejono tablicę – przetworzymy wszystkie elementy.
             </AlertDescription>
           </Alert>
         )}
