@@ -53,7 +53,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -61,10 +61,8 @@ const Index = () => {
                 <Shield className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold">AntiFraud Analyzer</h1>
-                <p className="text-sm text-muted-foreground">
-                  System analizy transakcji bankowych
-                </p>
+                <h1 className="text-2xl font-semibold tracking-tight">Vortex Analytica</h1>
+                <p className="text-sm text-muted-foreground">AntiFraud Analyzer — platforma analityki ryzyka</p>
               </div>
             </div>
             {results.length > 0 && (
@@ -77,7 +75,7 @@ const Index = () => {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left column - Input */}
           <div className="space-y-6">
@@ -105,18 +103,14 @@ const Index = () => {
               ))
             ) : (
               <div className="h-full flex items-center justify-center">
-                <div className="text-center space-y-4 p-8">
-                  <div className="inline-block p-4 bg-primary/10 rounded-full">
-                    <Shield className="w-12 h-12 text-primary" />
+                <div className="text-center space-y-4 p-10">
+                  <div className="inline-flex items-center justify-center size-16 rounded-full border border-input">
+                    <Shield className="w-8 h-8 text-muted-foreground" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold mb-2">
-                      Gotowy do analizy
-                    </h3>
+                    <h3 className="text-xl font-semibold tracking-tight mb-1">Gotowy do analizy</h3>
                     <p className="text-muted-foreground max-w-md">
-                      Wczytaj dane transakcji z lewej strony aby rozpocząć analizę
-                      ryzyka fraudu. System wykorzystuje 6 reguł hard i 8 reguł soft
-                      do wykrywania podejrzanych wzorców.
+                      Wczytaj dane po lewej, a Vortex Analytica przeprowadzi ocenę ryzyka w oparciu o reguły hard/soft i analizę cech.
                     </p>
                   </div>
                 </div>
@@ -126,10 +120,10 @@ const Index = () => {
         </div>
 
         {/* Footer info */}
-        <div className="mt-12 p-6 border rounded-lg bg-card/50">
+        <div className="mt-16 p-6 border rounded-lg bg-card/50">
           <h3 className="font-semibold mb-3 flex items-center gap-2">
             <Shield className="w-5 h-5 text-primary" />
-            O systemie
+            O platformie
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-muted-foreground">
             <div>

@@ -41,6 +41,13 @@ All colors MUST be HSL.
     --border: 220 14% 88%;
     --input: 220 14% 88%;
     --ring: 217 91% 60%;
+    /* Sidebar semantics for minimalist shell */
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 220 18% 12%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 217 91% 60%;
+    --sidebar-accent: 220 14% 95%;
+    --sidebar-accent-foreground: 220 18% 12%;
 
     --radius: 0.5rem;
 
@@ -89,6 +96,13 @@ All colors MUST be HSL.
     --border: 215 28% 17%;
     --input: 215 28% 17%;
     --ring: 217 91% 60%;
+    /* Sidebar semantics for minimalist shell (dark) */
+    --sidebar: 224 63% 6%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-border: 215 28% 17%;
+    --sidebar-ring: 217 91% 60%;
+    --sidebar-accent: 223 47% 11%;
+    --sidebar-accent-foreground: 213 31% 91%;
 
     --chart-1: 217 91% 60%;
     --chart-2: 142 76% 36%;
@@ -108,6 +122,6 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
   }
 }
