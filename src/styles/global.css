@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === BRAND TOKENS === */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  /* #125259 / #69B7BF w HSL */
+  --primary: 186 65% 21%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 188 46% 58%;
+  --accent-foreground: 222 47% 11%;
+  --radius: 8px;
+  --shadow-soft: 0 4px 12px rgba(0,0,0,.10);
+}
+
+/* Dark (opcjonalnie) */
+.dark {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 98%;
+  --primary: 186 65% 28%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 188 46% 60%;
+  --accent-foreground: 210 40% 96%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shadow-soft { box-shadow: var(--shadow-soft); }
+
+.btn-brand {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.btn-brand:hover { filter: brightness(0.92); }

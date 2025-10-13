@@ -1,0 +1,25 @@
+--- src/components/ui/button.tsx	2025-10-13 02:53:00.373240196 +0200
++++ /tmp/new_button.tsx	2025-10-13 17:42:36.699974791 +0200
+@@ -5,16 +5,16 @@
+ import { cn } from "@/lib/utils";
+ 
+ const buttonVariants = cva(
+-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
++  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 shadow-[0_4px_12px_rgba(0,0,0,.10)]",
+   {
+     variants: {
+       variant: {
+-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
++        default: "bg-[#125259] text-white hover:bg-[#125259]/90",
+         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+-        ghost: "hover:bg-accent hover:text-accent-foreground",
+-        link: "text-primary underline-offset-4 hover:underline",
++        outline: "border border-input bg-background hover:bg-[#69B7BF] hover:text-white",
++        secondary: "bg-[#69B7BF] text-white hover:bg-[#69B7BF]/80",
++        ghost: "hover:bg-[#69B7BF] hover:text-white",
++        link: "text-[#125259] underline-offset-4 hover:underline",
+       },
+       size: {
+         default: "h-10 px-4 py-2",

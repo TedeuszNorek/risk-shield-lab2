@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities/* === BRAND TOKENS === */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  /* primary #125259, accent #69B7BF (HSL przybliżone) */
+  --primary: 186 65% 21%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 188 46% 58%;
+  --accent-foreground: 222 47% 11%;
+  --radius: 8px;
+}
+
+/* Krótki smoke-test, usuń później */
+button { background: hsl(var(--primary)) !important; color:#fff !important; border-radius: var(--radius) !important; }
