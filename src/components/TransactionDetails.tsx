@@ -2,22 +2,26 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { TransactionWithProfile } from "@/types/fraud";
 import { User, Building, ArrowRightLeft, Globe, Shield } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface TransactionDetailsProps {
   transaction: TransactionWithProfile;
+  className?: string;
 }
 
-export const TransactionDetails = ({ transaction }: TransactionDetailsProps) => {
+export const TransactionDetails = ({ transaction, className }: TransactionDetailsProps) => {
   return (
-    <Card>
+    <Card className={cn("glow-border border-none bg-[hsla(233,52%,12%,0.6)] backdrop-blur", className)}>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <ArrowRightLeft className="w-5 h-5 text-primary" />
+        <CardTitle className="flex items-center gap-3 text-lg">
+          <span className="flex size-9 items-center justify-center rounded-lg bg-primary/20 text-primary">
+            <ArrowRightLeft className="w-5 h-5" />
+          </span>
           Szczegóły transakcji
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <CardContent className="space-y-4 pt-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <User className="w-4 h-4" />
@@ -95,8 +99,8 @@ export const TransactionDetails = ({ transaction }: TransactionDetailsProps) => 
           </div>
         </div>
 
-        <div className="pt-4 border-t">
-          <p className="text-sm text-muted-foreground mb-2">Tytuł przelewu:</p>
+        <div className="border-t border-white/10 pt-4">
+          <p className="mb-2 text-sm text-muted-foreground">Tytuł przelewu:</p>
           <p className="text-sm font-medium">{transaction.title}</p>
         </div>
 

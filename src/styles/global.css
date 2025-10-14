@@ -1,44 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* === BRAND TOKENS === */
+/* Vortex Analytica design tokens */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
-  /* #125259 / #69B7BF w HSL */
-  --primary: 186 65% 21%;
+  --background: 233 67% 7%;
+  --foreground: 222 33% 92%;
+
+  --card: 233 52% 11%;
+  --card-foreground: 222 33% 94%;
+
+  --popover: 233 56% 10%;
+  --popover-foreground: 222 33% 92%;
+
+  --primary: 262 83% 65%;
   --primary-foreground: 0 0% 100%;
-  --accent: 188 46% 58%;
-  --accent-foreground: 222 47% 11%;
-  --radius: 8px;
-  --shadow-soft: 0 4px 12px rgba(0,0,0,.10);
+
+  --secondary: 199 94% 62%;
+  --secondary-foreground: 237 46% 13%;
+
+  --muted: 234 52% 16%;
+  --muted-foreground: 223 24% 68%;
+
+  --accent: 199 94% 62%;
+  --accent-foreground: 239 71% 8%;
+
+  --destructive: 351 81% 58%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 159 70% 45%;
+  --success-foreground: 0 0% 12%;
+
+  --warning: 41 95% 57%;
+  --warning-foreground: 0 0% 12%;
+
+  --border: 232 52% 18%;
+  --input: 232 52% 20%;
+  --ring: 262 83% 65%;
+
+  --chart-1: 262 83% 65%;
+  --chart-2: 199 94% 62%;
+  --chart-3: 41 95% 57%;
+  --chart-4: 351 81% 58%;
+  --chart-5: 159 70% 45%;
+
+  --radius: 0.85rem;
+  --shadow-soft: 0 20px 50px -28px hsla(198, 93%, 62%, 0.7);
+  --shadow-glow: 0 0 45px hsla(264, 83%, 65%, 0.4);
+  --gradient-brand: linear-gradient(135deg, hsl(262 83% 65%), hsl(199 94% 62%));
+  --gradient-surface: radial-gradient(circle at top left, hsla(198, 94%, 62%, 0.18), transparent 55%),
+    radial-gradient(circle at top right, hsla(262, 83%, 65%, 0.18), transparent 45%);
 }
 
-/* Dark (opcjonalnie) */
 .dark {
-  --background: 222 47% 7%;
-  --foreground: 210 40% 98%;
-  --primary: 186 65% 28%;
+  --background: 233 67% 7%;
+  --foreground: 222 33% 92%;
+
+  --card: 233 52% 11%;
+  --card-foreground: 222 33% 94%;
+
+  --popover: 233 56% 10%;
+  --popover-foreground: 222 33% 92%;
+
+  --primary: 262 83% 65%;
   --primary-foreground: 0 0% 100%;
-  --accent: 188 46% 60%;
-  --accent-foreground: 210 40% 96%;
+
+  --secondary: 199 94% 62%;
+  --secondary-foreground: 237 46% 13%;
+
+  --muted: 234 52% 16%;
+  --muted-foreground: 223 24% 68%;
+
+  --accent: 199 94% 62%;
+  --accent-foreground: 239 71% 8%;
+
+  --destructive: 351 81% 58%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 159 70% 45%;
+  --success-foreground: 0 0% 12%;
+
+  --warning: 41 95% 57%;
+  --warning-foreground: 0 0% 12%;
+
+  --border: 232 52% 18%;
+  --input: 232 52% 24%;
+  --ring: 262 83% 65%;
+
+  --shadow-soft: 0 24px 60px -28px hsla(262, 83%, 45%, 0.65);
+  --shadow-glow: 0 0 55px hsla(199, 94%, 62%, 0.4);
+  --gradient-brand: linear-gradient(135deg, hsl(262 83% 65%), hsl(199 94% 62%));
+  --gradient-surface: radial-gradient(circle at 20% -10%, hsla(262, 83%, 65%, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 0%, hsla(199, 94%, 62%, 0.18), transparent 50%);
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: hsl(var(--background));
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: color-mix(in srgb, hsl(var(--background)) 80%, #02040a 20%);
+  background-image: var(--gradient-surface);
   color: hsl(var(--foreground));
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-.shadow-soft { box-shadow: var(--shadow-soft); }
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
 
-.btn-brand {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  border-radius: var(--radius);
+.shadow-soft {
   box-shadow: var(--shadow-soft);
 }
-.btn-brand:hover { filter: brightness(0.92); }
+
+.glow-border {
+  position: relative;
+  border: 1px solid transparent;
+  background-image: linear-gradient(hsl(var(--card)), hsl(var(--card))), var(--gradient-brand);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}

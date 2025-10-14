@@ -2,25 +2,29 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Rule } from "@/types/fraud";
 import { AlertTriangle, Shield, Info } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface AlertsListProps {
   rules: Rule[];
+  className?: string;
 }
 
-export const AlertsList = ({ rules }: AlertsListProps) => {
+export const AlertsList = ({ rules, className }: AlertsListProps) => {
   const triggeredRules = rules.filter(r => r.triggered);
 
   if (triggeredRules.length === 0) {
     return (
-      <Card>
+      <Card className={cn("glow-border border-none bg-[hsla(233,52%,12%,0.6)] backdrop-blur", className)}>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-success" />
+          <CardTitle className="flex items-center gap-3 text-lg">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-success/15 text-success">
+              <Shield className="w-5 h-5" />
+            </span>
             Brak alertów
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Nie wykryto podejrzanych wzorców w transakcji.
           </p>
         </CardContent>
@@ -41,18 +45,20 @@ export const AlertsList = ({ rules }: AlertsListProps) => {
   };
 
   return (
-    <Card>
+    <Card className={cn("glow-border border-none bg-[hsla(233,52%,12%,0.6)] backdrop-blur", className)}>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-warning" />
+        <CardTitle className="flex items-center gap-3 text-lg">
+          <span className="flex size-9 items-center justify-center rounded-lg bg-warning/20 text-warning">
+            <AlertTriangle className="w-5 h-5" />
+          </span>
           Wykryte alerty ({triggeredRules.length})
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-4 pt-2">
         {triggeredRules.map((rule) => (
           <div
             key={rule.id}
-            className="p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
+            className="rounded-xl border border-white/10 bg-white/5 p-4 transition-all hover:-translate-y-[2px] hover:bg-white/10"
           >
             <div className="flex items-start justify-between gap-3 mb-2">
               <div className="flex items-center gap-2">
